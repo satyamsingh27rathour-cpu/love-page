@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tashu ❤️ Satu</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            overflow: hidden;
+            perspective: 1000px;
+            cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="32" width="32"><text y="24" font-size="24">💖</text></svg>'), auto;
+        }
+
+        #content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+        }
+
+        h1 { margin-top: 100px; font-size: 50px; text-shadow: 2px 2px 10px #ff6fcf; }
+        h2, h3 { text-shadow: 2px 2px 8px #ff6fcf; }
+
+        button {
+            padding: 15px 35px;
+            font-size: 20px;
+            margin: 15px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        button:hover { transform: scale(1.15) rotate(-5deg); box-shadow: 0 0 25px rgba(255,255,255,0.8); }
+
+        #yesBtn { background-color: #28a745; color: white; }
+        #noBtn { background-color: #dc3545; color: white; position: absolute; transition: all 0.2s ease; }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float3D 5s linear infinite;
+            pointer-events: none;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes float3D {
+            0% { transform: translate3d(0,100vh,0) rotateY(0deg) rotateX(0deg) scale(0.5); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translate3d(0,-20vh,100px) rotateY(360deg) rotateX(360deg) scale(1); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="content">
+    <h2>Satu ❤️ Tashu</h2>
+    <h1>Tashu, do you love me? 🥺💖</h1>
+    <button id="yesBtn" onclick="yesClicked()">Yes 💕</button>
+    <button id="noBtn" onmouseover="moveButton()">No 😜</button>
+</div>
+
+<!-- Background Love Song -->
+<audio id="bgMusic" loop autoplay>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const music = document.getElementById("bgMusic");
+
+    // Attempt smooth fade-in for autoplay
+    music.volume = 0;
+    const fadeIn = setInterval(() => {
+        if(music.volume < 0.5) { music.volume += 0.01; }
+        else { clearInterval(fadeIn); }
+    }, 100);
+
+    function yesClicked() {
+        const content = document.getElementById("content");
+        content.innerHTML = `
+            <h1 style="margin-top:150px;">Yayyyy Tashu! 💖🥰</h1>
+            <h2>Tashu ❤️ Satu Forever 💍</h2>
+            <h3>I love you sooo much 😘💕</h3>
+        `;
+    }
+
+    function moveButton() {
+        const button = document.getElementById("noBtn");
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 60);
+        button.style.left = x + "px";
+        button.style.top = y + "px";
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        const colors = ["#ff4da6","#ffb3d9","#fff","#ff66b3","#ff99cc"];
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        heart.style.fontSize = Math.random() * 30 + 20 + "px";
+        heart.style.transform = `translateZ(${Math.random() * 500 - 250}px)`;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 200);
+
+    document.addEventListener('mousemove', e => {
+        const trail = document.createElement('div');
+        trail.classList.add('heart');
+        const colors = ["#ff4da6","#ffb3d9","#fff","#ff66b3","#ff99cc"];
+        trail.style.color = colors[Math.floor(Math.random() * colors.length)];
+        trail.innerHTML = "💖";
+        trail.style.left = e.pageX + "px";
+        trail.style.top = e.pageY + "px";
+        trail.style.fontSize = Math.random() * 20 + 15 + "px";
+        trail.style.transform = `translateZ(${Math.random() * 500 - 250}px)`;
+        document.body.appendChild(trail);
+        setTimeout(() => trail.remove(), 1000);
+    });
+</script>
+
+</body>
+</html>
